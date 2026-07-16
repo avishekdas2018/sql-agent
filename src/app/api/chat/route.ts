@@ -42,11 +42,5 @@ Always respond in a helpful, conversational tone while being technically accurat
   return createUIMessageStreamResponse({
     stream: toUIMessageStream({ stream: result.stream }),
   });
-
 }
-// { "type": "reasoning-delta", "id": "reasoning-0", "delta": " inspect" }
-
-// { "type": "tool-input-available", "toolCallId": "fc_ee46914c-2c31-4ea7-bb56-ce3408364746", "toolName": "db", "input": { "query": "SELECT name FROM sqlite_master WHERE type='table';" } }
-// { "type": "tool-output-available", "toolCallId": "fc_ee46914c-2c31-4ea7-bb56-ce3408364746", "output": "", "dynamic": false }
-
 
