@@ -8,10 +8,11 @@ import {
   tool,
   stepCountIs,
 } from 'ai';
-// import { groq } from '@ai-sdk/groq';
+import { groq } from '@ai-sdk/groq';
 import { google } from "@ai-sdk/google";
 import { db } from '@/db/db';
 
+export const runtime = 'edge'
 
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
@@ -24,12 +25,13 @@ export async function POST(req: Request) {
   Rules:
 - Generate ONLY SELECT queries (no INSERT, UPDATE, DELETE, DROP)
 - Always use the schema provided by the schema tool
-- Return valid SQLite syntax
+- Pass valid SQL query to the db tool for execution and return the results to the user.
+- IMPORTANT: To query the database, you MUST use the db tool. Do NOT return raw SQL queries.
 
 Always respond in a helpful, conversational tone while being technically accurate.';`
 
   const result = streamText({
-    model: google("gemini-3.5-flash"),
+    model: groq("openai/gpt-oss-120b"),
     instructions: SYSTEM_PROMPT,
     stopWhen: stepCountIs(5),
     messages: await convertToModelMessages(messages),
